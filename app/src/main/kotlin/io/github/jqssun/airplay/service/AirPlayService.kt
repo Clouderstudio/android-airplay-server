@@ -348,6 +348,10 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == ACTION_STOP_SERVER) {
+            stopSelf()
+            return START_NOT_STICKY
+        }
         if (intent?.action == ACTION_START_SERVER) {
             promoteToForeground()
             _startServer(ensureServiceStarted = false)
@@ -1139,6 +1143,9 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
                     .setContentText(getString(R.string.notification_text))
             }
         }
+        if (!isAudio) {
+            builder.addAction(android.R.drawable.ic_menu_close_clear_cancel, "Matikan", _mediaAction(ACTION_STOP_SERVER))
+        }
         return builder.build()
     }
 
@@ -1187,6 +1194,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
         const val ACTION_NEXT = "io.github.jqssun.airplay.NEXT"
         const val ACTION_PREV = "io.github.jqssun.airplay.PREV"
         const val ACTION_START_SERVER = "io.github.jqssun.airplay.START_SERVER"
+        const val ACTION_STOP_SERVER = "io.github.jqssun.airplay.STOP_SERVER"
         // shared with dpad/double-tap seeks
         const val VIDEO_SEEK_STEP_MS = 10_000L
         const val VIDEO_POLL_PENDING_TIMEOUT_MS = 3_000L

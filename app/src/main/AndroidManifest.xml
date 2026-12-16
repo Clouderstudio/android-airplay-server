@@ -47,9 +47,14 @@
         </activity>
 
         <service
-            android:name=".service.AirPlayService"
-            android:foregroundServiceType="connectedDevice|mediaPlayback"
-            android:exported="false" />
+        android:name=".service.AirPlayService"
+        android:foregroundServiceType="connectedDevice|mediaPlayback"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="io.github.jqssun.airplay.START_SERVER" />
+            <action android:name="io.github.jqssun.airplay.STOP_SERVER" />
+        </intent-filter>
+    </service>
 
         <receiver
             android:name=".BootReceiver"
