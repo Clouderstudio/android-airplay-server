@@ -349,7 +349,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP_SERVER) {
-            stopSelf()
+            stopServer()
             return START_NOT_STICKY
         }
         if (intent?.action == ACTION_START_SERVER) {
